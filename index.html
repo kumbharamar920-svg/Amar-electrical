@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101c35"><meta name="description" content="Amar Electricals customer and shop app">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png">
+<title>Amar Electricals</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="logo">AE</div><div><b id="shopTitle">AMAR ELECTRICALS</b><small>SHOP & CUSTOMER APP</small></div></div>
+  <button id="installBtn" class="ghost hidden">Install App</button>
+</header>
+<nav class="tabs">
+  <button class="tab active" data-page="customer">ग्राहक</button>
+  <button class="tab" data-page="shop">दुकान व्यवस्थापन</button>
+  <button class="tab" data-page="reports">रिपोर्ट</button>
+  <button class="tab" data-page="settings">सेटिंग</button>
+</nav>
+<main>
+<section id="customer" class="page active">
+  <div class="hero"><span class="eyebrow">WELCOME</span><h1>तुमच्या सर्व इलेक्ट्रिकल गरजांसाठी एकच ठिकाण</h1><p>इलेक्ट्रिकल साहित्य • रिपेअरिंग • झेरॉक्स • प्रिंटिंग</p><div class="hero-actions"><a class="btn primary" href="#customerServices">सेवा पाहा</a><button class="btn light" id="customerWhatsApp">WhatsApp संपर्क</button></div></div>
+  <div class="section-head"><div><span class="eyebrow">OUR SERVICES</span><h2>आमच्या सेवा</h2></div></div>
+  <div id="serviceCards" class="cards"></div>
+  <div class="panel" id="printUploadPanel">
+    <h2>📄 फोटो / PDF प्रिंट ऑर्डर</h2>
+    <p class="muted">Gallery मधील आधी काढलेले फोटो किंवा PDF निवडा. फोटो आपोआप document scan प्रमाणे clear करण्याचा प्रयत्न होईल.</p>
+    <label>ग्राहकाचे नाव<input id="printName" placeholder="पूर्ण नाव" required></label><label>मोबाईल नंबर<input id="printPhone" inputmode="tel" placeholder="10 अंकी मोबाईल नंबर" required></label><label class="uploadbox">फोटो / PDF निवडा<input id="printFiles" type="file" accept="image/*,application/pdf" multiple></label>
+    <div class="two"><label>प्रिंट प्रकार<select id="printMode"><option value="bw">Black & White</option><option value="color">Colour</option><option value="original">Original</option></select></label><label>Copies<input id="printCopies" type="number" min="1" max="99" value="1"></label></div>
+    <div id="scanStatus" class="muted" aria-live="polite">फाइल निवडल्यानंतर Auto Crop आणि Auto Enhance सुरू होईल.</div>
+    <div id="scanPreviews" class="scanpreviews"></div>
+    <button id="printOrderBtn" class="btn primary full" type="button" disabled>प्रिंट ऑर्डर तयार करा</button>
+    <small class="muted">टीप: फाइल आणि ऑर्डर ऑनलाइन दुकानाच्या Inbox मध्ये पाठवली जाईल. यासाठी दुकानाचा Backend HTTPS Hosting वर सुरू असणे आवश्यक आहे.</small>
+  </div>
+  <div class="panel" id="onlineHelpPanel">
+    <h2>🆘 Online Help / उपकरण तपासणी</h2>
+    <p class="muted">घरातील उपकरण चालत नसेल किंवा काही शंका असेल तर उपकरणाचा फोटो अपलोड करा. फोटो Auto Enhance करून तक्रारीसह दुकानाला पाठवता येईल.</p>
+    <form id="helpForm" class="form">
+      <label>तुमचे नाव<input name="name" required placeholder="पूर्ण नाव"></label>
+      <label>मोबाईल नंबर<input name="phone" inputmode="tel" required placeholder="10 अंकी मोबाईल नंबर"></label>
+      <label>उपकरण निवडा<select name="item" required><option value="">निवडा</option><option>Fan</option><option>Mixer Grinder</option><option>Iron</option><option>Light / Wiring</option><option>TV / अन्य उपकरण</option><option>इतर</option></select></label>
+      <label>समस्या / शंका<textarea name="issue" rows="3" required placeholder="उपकरणात नेमकी काय अडचण आहे?"></textarea></label>
+      <label>उपकरणाचे फोटो Upload करा<input id="helpPhotos" type="file" accept="image/*" multiple></label>
+      <div id="helpStatus" class="muted" aria-live="polite">फोटो निवडल्यास स्पष्टतेसाठी Auto Enhance होईल.</div>
+      <div id="helpPreviews" class="scanpreviews"></div>
+      <button class="btn primary full" id="helpSendBtn" type="submit">फोटो व तक्रार दुकानाला पाठवा</button>
+    </form>
+    <small class="muted">तक्रार आणि फोटो थेट Online Inbox मध्ये जमा होतील. सर्व्हर सुरू आणि इंटरनेट उपलब्ध असणे आवश्यक आहे. दुकान तपासून काम घरी होईल की उपकरण दुकानात आणावे लागेल ते कळवेल.</small>
+  </div>
+  <div class="panel" id="customerServices"><h2>सेवेची विनंती / ऑर्डर</h2>
+    <form id="customerForm" class="form">
+      <label>तुमचे नाव<input name="name" required placeholder="पूर्ण नाव"></label>
+      <label>मोबाईल नंबर<input name="phone" inputmode="tel" required placeholder="10 अंकी मोबाईल नंबर"></label>
+      <label>सेवा निवडा<select name="service" id="customerService" required></select></label>
+      <label>तपशील<textarea name="details" rows="3" placeholder="काय हवे आहे ते लिहा"></textarea></label>
+      <label>पत्ता / परिसर<input name="address" placeholder="उदा. बेनकर वस्ती"></label>
+      <button class="btn primary full" type="submit">WhatsApp वर विनंती पाठवा</button>
+      <small class="muted">विनंती WhatsApp मधून दुकानाला पाठवली जाईल. या अॅपमध्ये ग्राहकांची माहिती आपोआप ऑनलाइन जमा होत नाही.</small>
+    </form>
+  </div>
+  <div class="panel contact"><h2>दुकानाची माहिती</h2><p id="shopAddress">पत्ता सेटिंगमध्ये भरा</p><p id="shopPhone">मोबाईल नंबर सेटिंगमध्ये भरा</p></div>
+</section>
+<section id="shop" class="page">
+  <div id="locked" class="panel lock"><h2>दुकान व्यवस्थापन</h2><p>Admin PIN टाका.</p><form id="loginForm"><input id="pinInput" type="password" inputmode="numeric" placeholder="Admin PIN" required><button class="btn primary">Login</button></form><small class="muted">पहिला PIN: 1234. Settings मधून बदला.</small></div>
+  <div id="adminArea" class="hidden">
+    <div class="stats" id="quickStats"></div>
+    <div class="section-head"><h2>दुकान व्यवस्थापन</h2><button class="btn small danger" id="logoutBtn">Logout</button></div>
+    <div class="admin-grid">
+      <div class="panel"><h3>नवीन विक्री / बिल</h3><form id="saleForm" class="form">
+        <label>ग्राहकाचे नाव<input name="customer" placeholder="नाव (ऐच्छिक)"></label>
+        <label>विक्री प्रकार<select name="type"><option>Electrical माल</option><option>Colour Print</option><option>B&W Print</option><option>Xerox</option><option>Repairing</option><option>इतर</option></select></label>
+        <div class="two"><label>प्रमाण<input name="qty" type="number" min="1" value="1" required></label><label>एकूण रक्कम ₹<input name="amount" type="number" min="0" step="0.01" required></label></div>
+        <label>पेमेंट<select name="payment"><option>Cash</option><option>UPI</option><option>Credit</option></select></label>
+        <button class="btn primary full">विक्री सेव्ह करा</button>
+      </form></div>
+      <div class="panel"><h3>नवीन रिपेअरिंग जॉब</h3><form id="repairForm" class="form">
+        <label>ग्राहक नाव<input name="customer" required></label><label>मोबाईल<input name="phone" inputmode="tel"></label>
+        <label>उपकरण<input name="item" placeholder="Fan / Mixer / Iron" required></label>
+        <label>तक्रार<textarea name="issue" rows="2" required></textarea></label>
+        <div class="two"><label>अंदाज ₹<input name="estimate" type="number" min="0" value="0"></label><label>स्थिती<select name="status"><option>Received</option><option>Checking</option><option>Ready</option><option>Delivered</option></select></label></div>
+        <button class="btn primary full">Repair जॉब सेव्ह</button>
+      </form></div>
+      <div class="panel"><h3>स्टॉकमध्ये माल जोडा</h3><form id="stockForm" class="form">
+        <label>मालाचे नाव<input name="name" required placeholder="उदा. LED Bulb 9W"></label>
+        <div class="two"><label>Quantity<input name="qty" type="number" min="0" required></label><label>खरेदी दर ₹<input name="cost" type="number" min="0" step=".01"></label></div>
+        <div class="two"><label>विक्री दर ₹<input name="price" type="number" min="0" step=".01"></label><label>Category<input name="category" placeholder="Lighting"></label></div>
+        <button class="btn primary full">स्टॉक सेव्ह</button>
+      </form></div>
+      <div class="panel"><h3>खर्च नोंदवा</h3><form id="expenseForm" class="form">
+        <label>खर्चाचे कारण<input name="note" required placeholder="उदा. दुकान वीज बिल"></label><label>रक्कम ₹<input name="amount" type="number" min="0" step=".01" required></label>
+        <button class="btn primary full">खर्च सेव्ह</button>
+      </form></div>
+    </div>
+    <div class="panel"><div class="section-head"><h3>स्टॉक यादी</h3><button class="btn small" id="exportStock">CSV Export</button></div><div id="stockList"></div></div>
+    <div class="panel"><div class="section-head"><h3>रिपेअरिंग जॉब्स</h3></div><div id="repairList"></div></div>
+    <div class="panel"><div class="section-head"><h3>अलीकडील विक्री</h3></div><div id="saleList"></div></div><div class="panel"><h3>Online Customer Inbox</h3><p class="muted">Server Admin API Key टाका. हा key ग्राहकांसोबत शेअर करू नका.</p><div class="two"><input id="onlineAdminKey" type="password" placeholder="Admin API Key"><button class="btn" id="loadOnlineInbox">Inbox Refresh</button></div><div id="onlineInbox" class="muted">Inbox पाहण्यासाठी key टाका.</div></div>
+  </div>
+</section>
+<section id="reports" class="page">
+  <div class="section-head"><div><span class="eyebrow">BUSINESS ANALYTICS</span><h2>व्यवसाय रिपोर्ट</h2></div></div>
+  <div id="reportStats" class="stats"></div>
+  <div class="panel"><h3>महिन्यानुसार विक्री</h3><div id="monthlyReport"></div><button class="btn primary full" id="exportAll">सर्व डेटा Excel/CSV साठी Export</button></div>
+  <div class="panel"><h3>डेटा बॅकअप</h3><p class="muted">मोबाईल बदलण्यापूर्वी बॅकअप डाउनलोड करा. नंतर Restore करता येईल.</p><div class="two"><button class="btn" id="backupBtn">Backup Download</button><label class="btn filebtn">Backup Restore<input id="restoreFile" type="file" accept="application/json"></label></div></div>
+</section>
+<section id="settings" class="page">
+  <div class="panel"><h2>दुकान सेटिंग</h2><form id="settingsForm" class="form">
+    <label>दुकानाचे नाव<input name="shopName" required></label><label>WhatsApp नंबर (देशकोडसह, उदा. 919876543210)<input name="whatsapp" inputmode="numeric"></label>
+    <label>फोन नंबर<input name="phone" inputmode="tel"></label><label>दुकानाचा पत्ता<input name="address"></label>
+    <label>नवीन Admin PIN<input name="pin" type="password" inputmode="numeric" placeholder="नवीन PIN (किमान 4 अंक)"></label>
+    <button class="btn primary full">सेटिंग सेव्ह करा</button>
+  </form></div>
+  <div class="panel"><h3>अॅपविषयी</h3><p>Amar Electricals – Android installable web app. Offline shop records are stored on this device.</p><p class="muted">मोफत आवृत्तीमध्ये ग्राहक ऑर्डर WhatsApp मधून येते. वेगवेगळ्या मोबाईलमध्ये live sync साठी online database आणि hosting जोडणे आवश्यक आहे.</p></div>
+</section>
+</main>
+<div id="toast" class="toast"></div>
+<footer>© <span id="year"></span> Amar Electricals · Made for your shop</footer>
+<script async src="https://docs.opencv.org/4.x/opencv.js" onload="window.cvReady=true"></script>
+<script src="app.js"></script>
+</body></html>
